@@ -38,10 +38,10 @@ PowerShell can block `npm.ps1` through its execution policy. `npm.cmd` uses the 
 
 ## Demo flow
 
-The user switcher is at the bottom of the sidebar. Seeded users are Alex (`alex@draftspace.demo`), Jordan (`jordan@draftspace.demo`), and Sam (`sam@draftspace.demo`). No password is required in this assessment demo.
+The **Viewing as** selector is in the fixed header, including when the left sidebar is collapsed. Seeded users are Alex (`alex@draftspace.demo`), Jordan (`jordan@draftspace.demo`), and Sam (`sam@draftspace.demo`). No password is required in this assessment demo.
 
 1. As Alex, create a document, edit it, and wait for **Saved**.
-2. Open **Share**, grant Jordan Editor or Viewer access.
+2. Open **Access**, grant Jordan Editor or Viewer access. As owner, you can later change Jordan's role or revoke access in the same dialog.
 3. Switch to Jordan and open **Shared with me** to verify access and permissions.
 4. Switch to Sam to verify the document is not visible.
 

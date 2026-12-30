@@ -1,0 +1,56 @@
+html, body, #root { height: 100%; overflow: hidden; }
+.app-shell { height: 100dvh; min-height: 0; overflow: hidden; }
+.sidebar { position: relative; height: 100dvh; min-height: 0; overflow-y: auto; overflow-x: hidden; flex: 0 0 260px; transition: flex-basis .2s ease, width .2s ease; }
+.main-content { height: 100dvh; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.topbar, .editor-topbar { flex: none; position: relative; z-index: 2; }
+.dashboard { flex: 1; width: 100%; max-width: none; min-height: 0; margin: 0; overflow-y: auto; }
+.editor-page { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.editor-main { flex: 1; width: 100%; min-height: 0; overflow-y: auto; }
+.sidebar-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.sidebar-head .brand { min-width: 0; white-space: nowrap; padding: 0 8px; }
+.side-nav .nav-label { margin-left: 0; flex: 1; }
+.side-nav .nav-count { margin-left: auto; }
+.brand-name { overflow: hidden; }
+.sidebar-toggle { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border: 0; border-radius: 7px; background: transparent; color: #777873; }
+.sidebar-toggle:hover { background: #e7e4dc; color: #343531; }
+.profile { cursor: default; }
+.user-selector { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; color: #777873; font-size: 11px; font-weight: 600; }
+.user-selector select { max-width: 145px; height: 34px; padding: 0 8px; border: 1px solid #e4e1da; border-radius: 6px; color: #343531; background: #fff; font-size: 11px; font-weight: 700; cursor: pointer; }
+.user-selector select:focus-visible, .sidebar-toggle:focus-visible, .side-nav button:focus-visible, .new-button:focus-visible, .share-button:focus-visible, .tool:focus-visible { outline: 2px solid #d66d4d; outline-offset: 2px; }
+.doc-card { width: 100%; text-align: left; font: inherit; }
+.doc-card:focus-visible { outline: 2px solid #d66d4d; outline-offset: 2px; }
+.sidebar.collapsed { width: 72px; min-width: 72px; flex-basis: 72px; padding: 28px 15px 17px; }
+.sidebar.collapsed .sidebar-head { justify-content: center; }
+.sidebar.collapsed .brand, .sidebar.collapsed .workspace-label, .sidebar.collapsed .side-group-label, .sidebar.collapsed .brand-name, .sidebar.collapsed .new-button span, .sidebar.collapsed .nav-label, .sidebar.collapsed .nav-count, .sidebar.collapsed .profile-details { display: none; }
+.sidebar.collapsed .new-button { width: 42px; height: 42px; margin: 24px auto 16px; }
+.sidebar.collapsed .side-nav { display: grid; justify-items: center; margin-top: 0; }
+.sidebar.collapsed .side-nav button { width: 42px; justify-content: center; padding: 0; }
+.sidebar.collapsed .side-nav button svg { flex: none; }
+.sidebar.collapsed .profile { justify-content: center; padding: 16px 0 0; }
+.sidebar.collapsed .sidebar-bottom { width: 100%; }
+.person-row select { border: 1px solid #e4e1da; border-radius: 5px; background: #fff; color: #555; padding: 5px; font-size: 11px; }
+.access-explainer { color: #87847d; font-size: 11px; line-height: 1.5; margin: 18px 0; }
+.invite-row + .access-explainer { margin-top: -12px; }
+.share-modal { max-height: calc(100dvh - 40px); overflow-y: auto; }
+@media (max-width: 700px) {
+  .app-shell { display: flex; }
+  .sidebar { display: flex; width: 220px; min-width: 220px; flex-basis: 220px; padding: 15px 10px; }
+  .sidebar.collapsed { width: 62px; min-width: 62px; flex-basis: 62px; padding: 15px 10px; }
+  .sidebar .workspace-label { display: flex; margin-top: 28px; }
+  .sidebar .new-button { display: flex; }
+  .sidebar .side-group-label { display: block; }
+  .sidebar .sidebar-bottom { display: block; }
+  .sidebar .side-nav { display: grid; overflow: visible; margin-top: 0; }
+  .sidebar .side-nav button { width: 100%; }
+  .sidebar.collapsed .workspace-label, .sidebar.collapsed .side-group-label { display: none; }
+  .sidebar.collapsed .side-nav button { width: 42px; }
+  .topbar, .editor-topbar { padding: 0 12px; }
+  .topbar-right { font-size: 11px; }
+  .topbar-right .avatar { display: none; }
+  .editor-top-right { gap: 8px; }
+  .editor-top-right .save-status { display: none; }
+  .user-selector span { display: none; }
+  .user-selector select { max-width: 105px; }
+  .dashboard { padding: 30px 16px 50px; }
+  .editor-main { padding: 30px 16px 50px; }
+}
