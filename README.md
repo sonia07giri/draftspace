@@ -6,21 +6,35 @@ A focused collaborative document workspace for the Ajaia product engineering ass
 
 - Node.js 22.13+ (Node 26 recommended)
 - npm
+- A Neon PostgreSQL database
 
 ## Run locally
 
+**Windows PowerShell:** Copy `.env.example` to `.env` and set `DATABASE_URL` to your Neon pooled connection string. The `.env` file is ignored by Git. Then run:
+
+```powershell
+cd C:\Users\ASUS\Desktop\Ajaia-Assessment\draftspace
+npm.cmd ci
+npm.cmd --prefix backend ci
+npm.cmd --prefix frontend ci
+npm.cmd run dev
+```
+
+Open `http://localhost:5173`. Use `Ctrl+C` in that terminal to stop the servers. If you see an address-in-use message, another copy is already running; open the URL instead.
+
+For other shells:
+
 ```bash
 cd draftspace
-npm install
-cd backend && npm install
-cd ../frontend && npm install
-cd ..
+npm ci
+npm --prefix backend ci
+npm --prefix frontend ci
 npm run dev
 ```
 
 Open `http://localhost:5173`. The Vite server proxies `/api` to the backend on port 3001. For a single-server production preview, run `npm run build` then `npm start` and open `http://localhost:3001`.
 
-PowerShell users with script execution disabled can use `npm.cmd` in place of `npm`.
+PowerShell can block `npm.ps1` through its execution policy. `npm.cmd` uses the Windows command wrapper without changing that policy.
 
 ## Demo flow
 
@@ -43,17 +57,21 @@ Editing writes a recovery copy to browser `localStorage` immediately and syncs t
 | `npm run build` | Build frontend to `frontend/dist` |
 | `npm start` | Serve API and built frontend on `PORT` or 3001 |
 | `npm test` | Run backend permission test |
+| `npm run db:migrate` | Apply numbered PostgreSQL migrations |
+| `npm run db:smoke` | Run a temporary end-to-end API check against the configured database |
+| `npm --prefix backend run db:import-sqlite -- data/draftspace.sqlite` | Import legacy SQLite rows without changing the source file |
 
 ## Environment
 
-| Variable | Default | Purpose |
+| Variable | Required | Purpose |
 | --- | --- | --- |
-| `PORT` | `3001` | Backend HTTP port |
-| `DB_PATH` | `./data/draftspace.sqlite` | Persistent SQLite file path |
+| `DATABASE_URL` | Yes | Neon pooled PostgreSQL connection string |
+| `MIGRATION_DATABASE_URL` | No | Neon direct connection for migrations and legacy import; falls back to `DATABASE_URL` |
+| `PORT` | No | Backend HTTP port; defaults to `3001` locally and is supplied by Render |
 
-The SQLite file is created automatically. For deployment, set `DB_PATH` to a path on a persistent volume. A host with ephemeral storage will lose data after restarts. The frontend and backend can be deployed as one Node service: install dependencies in `frontend` and `backend`, build the frontend, then run `npm --prefix backend start` from the project root with `DB_PATH` set.
+The backend applies pending migrations before accepting requests. There is no Prisma client to generate and no database user seed: Alex, Jordan, and Sam remain demo users defined in backend code. If `DATABASE_URL` is missing or PostgreSQL cannot be reached, the backend does not start. For a single-server production preview, run `npm run build` then `npm start`.
 
-See [`DEPLOYMENT.md`](./DEPLOYMENT.md) for exact Render deployment steps and the required persistence setting.
+To preserve old local documents, make a copy of `backend/data/draftspace.sqlite`, then run the import command above from the project root after configuring Neon. Imports are transactional and skip existing document/share IDs, so rerunning does not overwrite Neon records. The original SQLite file is never deleted. See [`DEPLOYMENT.md`](./DEPLOYMENT.md) for Render steps.
 
 ## Current limitations
 

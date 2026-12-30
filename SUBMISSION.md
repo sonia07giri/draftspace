@@ -3,7 +3,7 @@
 ## Included
 
 - `frontend/` — React application and rich-text editor
-- `backend/` — Express API, SQLite persistence, and automated permission test
+- `backend/` — Express API, Neon PostgreSQL persistence, SQL migrations, optional SQLite import, and automated tests
 - `README.md` — setup, demo users, commands, and limitations
 - `DEPLOYMENT.md` — exact self-deployment steps
 - `ARCHITECTURE.md` — product scope and technical decisions

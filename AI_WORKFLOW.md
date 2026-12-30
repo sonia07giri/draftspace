@@ -4,9 +4,9 @@ I used ChatGPT/Codex to review the assignment, challenge the earlier proposed sc
 
 Changes to the earlier AI proposal:
 
-- Replaced NestJS, Prisma, Supabase, and separate frontend/backend hosting with Express, built-in SQLite, and one production server. This removes external account setup and reduces integration risk inside the timebox.
+- Kept Express and one production server instead of introducing NestJS, Prisma, and separate hosting services. The initial SQLite storage was later migrated to Neon PostgreSQL for durable Render Free deployment without changing the API or UI.
 - Kept TipTap because it provides reliable structured rich text without writing an editor from scratch.
 - Limited import to `.txt` and `.md` with explicit UI copy rather than implying full DOCX support.
 - Made backend permissions and a meaningful permission test a core requirement.
 
-Verification: ran the backend permission test, built the frontend, and smoke-tested that the production server serves the HTML and document API. Browser interaction testing and live deployment remain to be completed and are not claimed as finished.
+Verification: ran backend permission and SQLite-import tests against a PostgreSQL-compatible test adapter, applied the schema to Neon, imported the three existing local documents, and ran an API smoke test against Neon. The frontend build was also verified. Live deployment remains to be completed and is not claimed as finished.
