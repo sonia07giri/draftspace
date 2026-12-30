@@ -2,7 +2,7 @@
   "name": "draftspace-frontend",
   "private": true,
   "type": "module",
-  "scripts": { "dev": "vite --host 0.0.0.0", "build": "vite build", "preview": "vite preview" },
+  "scripts": { "dev": "vite --host 0.0.0.0", "build": "vite build", "preview": "vite preview", "test": "node --test" },
   "dependencies": {
     "@tiptap/react": "^3.0.0",
     "@tiptap/pm": "^3.0.0",

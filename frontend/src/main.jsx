@@ -2,9 +2,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { EditorContent, useEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
-import { ArrowLeft, ArrowRight, Bold, Check, Clock3, FilePlus2, FileText, FolderClosed, Heading1, Heading2, Italic, List, ListOrdered, LockKeyhole, PanelLeftClose, PanelLeftOpen, Plus, Search, Share2, Trash2, Underline, UploadCloud, Users, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Bold, Check, Clock3, Download, FilePlus2, FileText, FolderClosed, Heading1, Heading2, Italic, List, ListOrdered, LockKeyhole, LogOut, Minus, PanelLeftClose, PanelLeftOpen, Plus, Search, Share2, Trash2, Underline, UploadCloud, Users, X } from 'lucide-react';
 import { api, EMPTY_DOC, importText } from './api';
 import { clearDraft, readDraft, writeDraft } from './draftCache';
+import { markdownFileName, toMarkdown } from './markdown';
 import './styles.css';
 import './layout.css';
 
